@@ -1,1 +1,1 @@
-Welcome to the Singularity wiki!
+Full docs of both API and advanced usage here.
