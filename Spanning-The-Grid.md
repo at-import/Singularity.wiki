@@ -20,7 +20,7 @@ $output: 'float';
 }
 ```
 
-### Context Overrides
+## Context Overrides
 
 The Grid Span mixin also takes optional inputs to allow you to override the global contexts for grids, gutters, and output styles on an as-needed basis. The first optional parameter, `$grid`, overrides the global grid context, `$gutter` the global gutter context, and `$output-style` the global output style context. Some examples of overriding are presented below:
 
@@ -55,6 +55,6 @@ $output: 'float';
 }
 ```
 
-### Grid Span Options
+## Grid Span Options
 
 Finally, some Output Styles may have additional options that need to be taken into consideration. See the [Output Styles](https://github.com/Team-Sass/Singularity/wiki/Output-Styles) documentation to see if an output has additional options it supports that should be passed in. If one does, simply pass the needed options in to the Grid Span mixin using the `$options` variable.
