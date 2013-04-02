@@ -1,4 +1,6 @@
-In Singularity, Grids are an expression of pieces of a whole. Grids are a combination of the `$grids` variable and the `$gutters` variable. Both `$grids` and `$gutters` should be expressed as unitless numbers; they represent relationships to each other. You can set `$grids` either as a single number to create that number of equal sized columns (which we will refer to as symmetric grids), or a list of numbers (including decimals) to describe the relational size of one column to another (which we will refer to as asymmetric grids). Gutters, on the other hand, can only be set to a single number (again, decimals included). The size for gutters is in relation to a column of size 1 in your grid; for symmetric grids, each column is considered a size 1 column, for asymmetric grids it's based on a calculated size 1 column, even if you do not have a column sized 1.
+In Singularity, Grids are an expression of pieces of a whole. Grids are a combination of the `$grids` variable and the `$gutters` variable. Both `$grids` and `$gutters` should be expressed as unitless numbers; they represent relationships to each other. Setting `$grids` and `$gutters` sets a global context for either variable respectively, allowing you to use the `grid-span` mixin without passing them in.
+
+You can set `$grids` either as a single number to create that number of equal sized columns (which we will refer to as symmetric grids), or a list of numbers (including decimals) to describe the relational size of one column to another (which we will refer to as asymmetric grids). Gutters, on the other hand, can only be set to a single number (again, decimals included). The size for gutters is in relation to a column of size 1 in your grid; for symmetric grids, each column is considered a size 1 column, for asymmetric grids it's based on a calculated size 1 column, even if you do not have a column sized 1.
 
 As an example to undersand the `$grids` and `$gutters`, let's take a look at a standard 12 column symmetric grid similar to the [12 column 960 grid](http://960.gs/demo.html). In the 960 grid, each column is 60px wide with 10px gutter on each side, giving it a total of 20px gutter. If we write that as a ratio, we've got 60px:20px, which can be reduced to a 3:1 ratio. So, the way we can write this using Singularity is as follows:
 
@@ -21,3 +23,35 @@ $gutters: 1/3;
 ```
 
 ![12 "column" triptych asymmetric](http://f.cl.ly/items/1h2D3C3B3l1r1J3e3x3m/Screen%20Shot%202013-04-01%20at%207.16.38%20PM.png)
+
+***
+
+## Responsive Grids
+
+Responsive Grids are an advanced way to automatically change your global grid and gutter context. It is important to keep in mind that, when using Responsive Grids, Singularity is _not_ rewriting your existing `grid-span` calls, but rather changing your global contexts allowing you to change them at will, thus allowing you to use `grid-span` as normal and getting the correct shared context. Responsive Grids work thanks to some advanced features in [Breakpoint](https://github.com/canarymason/breakpoint), so you need to be using Breakpoint (or a mixin built off of Breakpoint, like it's alternative Respond-to syntax) for Responsive Grids to work.
+
+By default, we assume that you are following best practices and are building Mobile First. If, however, you aren't, you can set `$mobile-first: false;` to switch the Responsive Grid assumptions. If you're building Mobile First, you start with your smallest grid and gutter first, then use the `add-grid()` or `add-gutter()` functions to add either at a given size. The size will either be correspond to a `min-width` or `max-width` media query depending on if you are building Mobile First or not. The context will change when inside a `min-width` or `max-width` media query that matches.  It's easier to see an example, so here is a Mobile First one!
+
+```scss
+$grids: 3;
+$grids: add-grid(6 at 500px);
+$grids: add-grid(12 at 700px);
+$grids: add-grid(2 8 2 at 900px);
+$grids: add-grid(1 3 5 7 9 at 1100px);
+
+$gutters: 1/3;
+$gutters: add-gutter(.25 at 900px);
+```
+
+In the above example, there are 5 grid contexts, a combination of symmetric and asymmetric grids, and 2 gutter contexts. We start with the basic grid and gutter contexts, and then at `min-width: 500px` the grid context changes to a 6 column symmetric grid but the gutter context stays the same. At `min-width: 700px` the grid context again changes, this time to a 12 column symmetric grid, again with the gutter context staying the same. At `min-width: 900px` both the grid and gutter contexts change, to a 2 8 2 asymmetric grid and a .25 gutter respectively. At `min-width: 1100px` the grid context changes to a 1 3 5 7 9 asymmetric grid, with the gutter context staying at .25. The Desktop First version of the above would look like this, substituting out `min-width` with `max-width`.
+
+```scss
+$grids: 1 3 5 7 9;
+$grids: add-grid(2 8 2 at 1100px);
+$grids: add-grid(12 at 900px);
+$grids: add-grid(6 at 700px);
+$grids: add-grid(3 at 500px);
+
+$gutters: .25;
+$gutters: add-gutter(1/3 at 900px);
+```
