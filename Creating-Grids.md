@@ -60,7 +60,7 @@ $gutters: .25;
 $gutters: add-gutter(1/3 at 900px);
 ```
 
-## Visualizing Your Grid
+## Visualizing Your Grids
 
 Once you've created your grids, it's nice to be able to visualize them. Singularity comes with two ways to visualize your grid, the `background-grid` mixin and the `grid-toggle` mixin and accompanying `grid.min.js`. The first is a simple mixin you can apply to any element to have a visualization of your grid built out using CSS3 Gradients. If you do not pass anything into it, it will build a visualization based off of your set `$grids` and `$gutters`. If you are utilizing Responsive Grids, it will create visualizations of your grid at your `$grids`' breakpoints. If you would like more control over visualization gets built, you can pass in your own grid, gutter, or color (in that order) into both the `background-grid` and `grid-toggle` mixins. The default color for the grid is `Chocolate`. You can change this color by either passing a color, or setting the `$background-grid-color` variable.
 
