@@ -48,6 +48,8 @@ $gutters: add-gutter(.25 at 900px);
 In the above example, there are 5 grid contexts, a combination of symmetric and asymmetric grids, and 2 gutter contexts. We start with the basic grid and gutter contexts, and then at `min-width: 500px` the grid context changes to a 6 column symmetric grid but the gutter context stays the same. At `min-width: 700px` the grid context again changes, this time to a 12 column symmetric grid, again with the gutter context staying the same. At `min-width: 900px` both the grid and gutter contexts change, to a 2 8 2 asymmetric grid and a .25 gutter respectively. At `min-width: 1100px` the grid context changes to a 1 3 5 7 9 asymmetric grid, with the gutter context staying at .25. The Desktop First version of the above would look like this, substituting out `min-width` with `max-width`.
 
 ```scss
+$mobile-first: false;
+
 $grids: 1 3 5 7 9;
 $grids: add-grid(2 8 2 at 1100px);
 $grids: add-grid(12 at 900px);
@@ -57,3 +59,11 @@ $grids: add-grid(3 at 500px);
 $gutters: .25;
 $gutters: add-gutter(1/3 at 900px);
 ```
+
+## Visualizing Your Grid
+
+Once you've created your grids, it's nice to be able to visualize them. Singularity comes with two ways to visualize your grid, the `background-grid` mixin and the `grid-toggle` mixin and accompanying `grid.min.js`. The first is a simple mixin you can apply to any element to have a visualization of your grid built out using CSS3 Gradients. If you do not pass anything into it, it will build a visualization based off of your set `$grids` and `$gutters`. If you are utilizing Responsive Grids, it will create visualizations of your grid at your `$grids`' breakpoints. If you would like more control over visualization gets built, you can pass in your own grid, gutter, or color (in that order) into both the `background-grid` and `grid-toggle` mixins. The default color for the grid is `Chocolate`. You can change this color by either passing a color, or setting the `$background-grid-color` variable.
+
+If you'd like to be able to toggle your grid on and off, the `grid-toggle` mixin can be used. The `grid-toggle` mixin should not be used from within a a selector; it will write its own. Then, on your Body element, add `data-development-grid="hide"` to have the grid off by default, or `data-development-grid="show"` to have the grid on by default. Finally, attach `grid.min.js` to your page, and you'll be able to toggle the grid on and off by pressing `g`. If you would like to change the tag that the grid gets used on, simply apply that data attribute on another selector, and edit `grid.js`'s selector to suite your needs.
+
+**IT IS IMPORTANT TO NOTE** that CSS Gradients are not 100% reliable visualizations of your grid, so do not be concerned if your items do not line up to the visualization. If they are off by a little bit, assume that they are aligned correctly and your visualization is off. Webkit browsers, and especially Google Chrome, seem to be the worst with the gradients, whereas Firefox seems to be the best.
