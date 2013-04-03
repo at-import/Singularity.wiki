@@ -1,6 +1,12 @@
 Singularity is a next generation grid framework built from the ground up to be responsive. What makes Singularity different? Well, a lot of things. Singularity is based on internal ratios instead of context based which allows for better gutter consistency across breakpoints. Ratio based math also allows for non-uniform grids in *any* unit you want to use.
 
 1. [Installation](https://github.com/Team-Sass/Singularity/wiki/Installation)
+  * [Requirements](https://github.com/Team-Sass/Singularity/wiki/Installation#requirements)
+  * [Installation](https://github.com/Team-Sass/Singularity/wiki/Installation#installation)
+      * [Creating a New Project with Singularity](https://github.com/Team-Sass/Singularity/wiki/Installation#creating-a-new-project-with-singularity)
+      * [Using with an Existing Project](https://github.com/Team-Sass/Singularity/wiki/Installation#using-with-an-existing-project)
+      * [Legacy Internet Explorer Support](https://github.com/Team-Sass/Singularity/wiki/Installation#legacy-internet-explorer-support)
+      * [Singularity Demos](https://github.com/Team-Sass/Singularity/wiki/Installation#singularity-demos)
 2. [Creating Grids](https://github.com/Team-Sass/Singularity/wiki/Creating-Grids)
   * [Symmetric Grids](https://github.com/Team-Sass/Singularity/wiki/Creating-Grids#symmetric-grids)
   * [Asymmetric Grids](https://github.com/Team-Sass/Singularity/wiki/Creating-Grids#asymmetric-grids)
