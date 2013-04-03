@@ -9,3 +9,8 @@ Singularity is a next generation grid framework built from the ground up to be r
   * [Grid Span](https://github.com/Team-Sass/Singularity/wiki/Spanning-The-Grid#grid-span)
   * [Context Overrides](https://github.com/Team-Sass/Singularity/wiki/Spanning-The-Grid#context-overrides)
   * [Grid Span Options](https://github.com/Team-Sass/Singularity/wiki/Spanning-The-Grid#grid-span-options)
+
+#### Advanced:
+
+4. [Output API](https://github.com/Team-Sass/Singularity/wiki/Output-API)
+5. [Grid Generators](https://github.com/Team-Sass/Singularity/wiki/Grid-Generators)
