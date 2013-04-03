@@ -1,6 +1,6 @@
 Singularity is what we like to call a semantic grid system, meaning that instead of grid classes being generated that you then apply to your HTML, the grid is stored entirely within your CSS and applied directly to the element you want to use it on. This makes working with responsive grids very easy as you don't need to swap classes using JavaScript or combine lots of assumptions into a single class. It also allows you to build and use grids that are not tied to specific sizes, allowing you to make more compelling and future friendly designs. The key to all of this is the `grid-span` mixin.
 
-### Grid Span
+## Grid Span
 
 The key to spanning your grid is to use the `grid-span` mixin. The two inputs that are needed are `$span` and `$location` referring to how many columns you want to span, and what column you would like to start your calculation at. This combination of number of columns you are spanning and where you are starting your calculation from is your grid span. For [symmetric grids](https://github.com/Team-Sass/Singularity/wiki/Creating-Grids#symmetric-grids), `$location` will not necessarily determine the total width of your grid span, but it is very important for [asymmetric grids](https://github.com/Team-Sass/Singularity/wiki/Creating-Grids#asymmetric-grids) as the width of your grid span will change depending where on the grid you are. That being said, it is also important to know how your chosen [output style](https://github.com/Team-Sass/Singularity/wiki/Output-Styles) will use both `$span` and `$location`. Let's take a look at a few examples:
 
@@ -58,3 +58,5 @@ $output: 'float';
 ### Grid Span Options
 
 Finally, some Output Styles may have additional options that need to be taken into consideration. See the [Output Styles](https://github.com/Team-Sass/Singularity/wiki/Output-Styles) documentation to see if an output has additional options it supports that should be passed in. If one does, simply pass the needed options in to the Grid Span mixin using the `$options` variable.
+
+## {Output}-Span
