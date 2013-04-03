@@ -63,10 +63,10 @@ Finally, some Output Styles may have additional options that need to be taken in
 
 [Output Styles](https://github.com/Team-Sass/Singularity/wiki/Output-Styles) may choose to optionally provide an output-specific span mixin to make working with their specific quirks easier. These mixins are all wrappers of `grid-span` with additional syntactical sugar and a fixed Output Style. Both of Singularity Core's Output Styles, [Isolation](https://github.com/Team-Sass/Singularity/wiki/Output-Styles#isolation) and [Float](https://github.com/Team-Sass/Singularity/wiki/Output-Styles#float), provide output-specific span mixins to make using them easier.
 
-## Isolation Span
+### Isolation Span
 
 `isolation-span` is nearly identical to `grid-span`, with the exception that the third argument is `$clear` instead of `$grid`, allowing for easier control over the clear direction. `$grid` and `$gutter` are also available for you to pass in as in the normal `grid-span`.
 
-## Float Span
+### Float Span
 
 `float-span` is functionally identical to `grid-span` for asymmetric grids, but has some additions for symmetric grids. Because the common way to work with symmetric grids when using the Float output method is to walk along a row, and each column is the same width, when using `float-span` and a symmetric grid, `$location` is optional. Additionally, you can pass either `'last'` or `'omega'` in for `$location` in the call and `float-span` will make sure that item is the last in the row. You can also pass in either `'first'` or `'alpha'` to `$location` to force a new row to start.
