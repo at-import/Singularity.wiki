@@ -67,6 +67,74 @@ Finally, some Output Styles may have additional options that need to be taken in
 
 `isolation-span` is nearly identical to `grid-span`, with the exception that the third argument is `$clear` instead of `$grid`, allowing for easier control over the clear direction. `$grid` and `$gutter` are also available for you to pass in as in the normal `grid-span`.
 
+```scss
+$grids: 1 3 5 7 9;
+$gutters: 1/3;
+
+// Simplifies use of $options for Isolation Output Style
+#foo {
+  @include grid-span(2, 3, $options: 'both');
+}
+#foo {
+  @include isolation-span(2, 3, 'both');
+}
+
+// You can also pass in $grid and $gutter
+#bar {
+  @include isolation-span(2, 3, $grid: (2 8 2 1), $gutter: .25);
+}
+#baz {
+  @include isolation-span(2, 3, 'right', (2 8 2 1), .25);
+}
+```
+
 ### Float Span
 
 `float-span` is functionally identical to `grid-span` for asymmetric grids, but has some additions for symmetric grids. Because the common way to work with symmetric grids when using the Float output method is to walk along a row, and each column is the same width, when using `float-span` and a symmetric grid, `$location` is optional. Additionally, you can pass either `'last'` or `'omega'` in for `$location` in the call and `float-span` will make sure that item is the last in the row. You can also pass in either `'first'` or `'alpha'` to `$location` to force a new row to start.
+
+```scss
+$grids: 12;
+$gutters: 1/3;
+$output: 'float';
+
+// Symmetric Grid, can call with only span!
+.span {
+  @include grid-span(3, 1);
+}
+.span {
+  @include float-span(3);
+}
+// Make an item the last in a row
+.end-row {
+  @include grid-span(4, 9);
+}
+.end-row {
+  @include float-span(4, 'last');
+}
+// Force a new row
+.new-row {
+  @include grid-span(2, 1);
+  clear: both;
+}
+.new-row {
+  @include float-span(2, 'first');
+}
+// You can also pass in $grid and $gutter
+.float-all {
+  @include grid-span(3, 1, 5, .25);
+}
+.float-all {
+  @include float-span(3, $grid: 5, $gutter: .25);
+}
+
+$grids: 2 8 2;
+$gutters: 1/3;
+
+// Asymmetric grids need location included, making it nearly identical to grid-span
+.asymmetric {
+  @include grid-span(2, 2);
+}
+.asymmetric {
+  @include float-span(2, 2);
+}
+```
