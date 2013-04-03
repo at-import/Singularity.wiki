@@ -6,7 +6,7 @@ Singularity is a Compass extension, so you're going to need both Sass and Compas
 
 If you are using [CodeKit](http://incident57.com/codekit/), you are going to need to both follow the above linked instructions to install the actual Sass and Compass gems, as well as tell CodeKit to use those gems. To do so, open up CodeKit's preferences, go to Languages, and click on Compass. There will be an "Advanced Compiler Settings" section. Under that section, switch to "Use the Compass executable at this path:" option; a popup should open inside of `/usr/bin`. From there, look for `compass` and select that. You will now be able to use Compass extensions with CodeKit. Your CodeKit Compass settings should now look like this:
 
-![CodeKit Compass settings](http://f.cl.ly/items/3b2K2s1p2l3u3z3B2h2B/Screen%20Shot%202013-04-03%20at%201.35.35%20PM.png)
+![CodeKit Compass settings](http://f.cl.ly/items/3V2t1Y0p3y3o0m0f1B18/Screen%20Shot%202013-04-03%20at%202.13.35%20PM.png)
 
 ## Installation
 
