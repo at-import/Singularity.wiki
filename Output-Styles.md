@@ -9,7 +9,3 @@ The Isolation method is based on the method proposed by John Albin Wilkins in [R
 ### Float
 
 The Float method is based on a version of basic [CSS Layouts](http://alistapart.com/article/practicalcss), extended to make it work nicely as a semantic grid. When using Float, it's easiest to think about applying applying grid items by walking across a row, with traditional pull and push functions available to move items around the grid when they don't naturally line up.
-
-### Grid Direction
-
-Along with Output Styles, the direction of your grid is an important determining factor of your output. Singularity offers a `$direction` variable that can be set to either `'ltr'` for left-to-right, `'rtl'` for right-to-left, or `'both'` for both left-to-right and right-to-left grids. The default direction on the web is left-to-right, and as such that is our default. For both Float and Isolation Output Styles, if you choose `'rtl'` or `'both'`, a selector `[dir="rtl"] &` will be written to apply styles when the language is right-to-left. This is done as it is the [HTML Standard](http://www.w3.org/TR/html401/struct/dirlang.html) for determining direction.
