@@ -1,6 +1,6 @@
 In addition to [Output Styles](https://github.com/Team-Sass/Singularity/wiki/Output-Styles), there are a handful of other options that can apply to your final output.
 
-## Grid Direction
+### Grid Direction
 
 Along with Output Styles, the direction of your grid is an important determining factor of your output. Singularity offers a `$direction` variable that can be set to either `'ltr'` for left-to-right, `'rtl'` for right-to-left, or `'both'` for both left-to-right and right-to-left grids. The default direction on the web is left-to-right, and as such that is our default. For both Float and Isolation Output Styles, if you choose `'rtl'` or `'both'`, a selector `[dir="rtl"] &` will be written to apply styles when the language is right-to-left. This is done as it is the [HTML Standard](http://www.w3.org/TR/html401/struct/dirlang.html) for determining direction.
 
