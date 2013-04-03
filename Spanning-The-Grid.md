@@ -61,7 +61,7 @@ Finally, some Output Styles may have additional options that need to be taken in
 
 ## Output Span
 
-[Output Styles](https://github.com/Team-Sass/Singularity/wiki/Output-Styles) may choose to optionally provide an output-specific span mixin to make working with their specific quirks easier. These mixins are all wrappers of `grid-span` with additional syntactical sugar and a fixed Output Style. Both of Singularity Core's Output Styles, [Isolation](https://github.com/Team-Sass/Singularity/wiki/Output-Styles#isolation) and [Float](https://github.com/Team-Sass/Singularity/wiki/Output-Styles#float), provide output-specific span mixins to make using them easier.
+[Output Styles](https://github.com/Team-Sass/Singularity/wiki/Output-Styles) may choose to optionally provide an output-specific span mixin to make working with their specific quirks easier. These mixins are all wrappers of `grid-span` with additional syntactical sugar and a fixed Output Style. Both of Singularity Core's Output Styles, [Isolation](https://github.com/Team-Sass/Singularity/wiki/Output-Styles#isolation) and [Float](https://github.com/Team-Sass/Singularity/wiki/Output-Styles#float), provide output-specific span mixins to make using them easier. In all of the examples below, `$output-style` is included in the equivalent `grid-span` call to show what the full mixin call under the hood would look like. The global `$output` context could make this inclusion irrelevant in many cases.
 
 ### Isolation Span
 
