@@ -73,7 +73,7 @@ $gutters: 1/3;
 
 // Simplifies use of $options for Isolation Output Style
 #foo {
-  @include grid-span(2, 3, $options: 'both');
+  @include grid-span(2, 3, $output-style: 'isolation', $options: 'both');
 }
 #foo {
   @include isolation-span(2, 3, 'both');
@@ -81,7 +81,14 @@ $gutters: 1/3;
 
 // You can also pass in $grid and $gutter
 #bar {
+  @include grid-span(2, 3, (2 8 2 1), .25, 'isolation');
+}
+#bar {
   @include isolation-span(2, 3, $grid: (2 8 2 1), $gutter: .25);
+}
+
+#baz {
+  @include grid-span(2, 3, (2 8 2 1), .25, 'right');
 }
 #baz {
   @include isolation-span(2, 3, 'right', (2 8 2 1), .25);
@@ -95,25 +102,24 @@ $gutters: 1/3;
 ```scss
 $grids: 12;
 $gutters: 1/3;
-$output: 'float';
 
 // Symmetric Grid, can call with only span!
 .span {
-  @include grid-span(3, 1);
+  @include grid-span(3, 1, $output-style: 'float');
 }
 .span {
   @include float-span(3);
 }
 // Make an item the last in a row
 .end-row {
-  @include grid-span(4, 9);
+  @include grid-span(4, 9, $output-style: 'float');
 }
 .end-row {
   @include float-span(4, 'last');
 }
 // Force a new row
 .new-row {
-  @include grid-span(2, 1);
+  @include grid-span(2, 1, $output-style: 'float');
   clear: both;
 }
 .new-row {
@@ -121,7 +127,7 @@ $output: 'float';
 }
 // You can also pass in $grid and $gutter
 .float-all {
-  @include grid-span(3, 1, 5, .25);
+  @include grid-span(3, 1, 5, .25, 'float');
 }
 .float-all {
   @include float-span(3, $grid: 5, $gutter: .25);
@@ -132,7 +138,7 @@ $gutters: 1/3;
 
 // Asymmetric grids need location included, making it nearly identical to grid-span
 .asymmetric {
-  @include grid-span(2, 2);
+  @include grid-span(2, 2, $output-style: 'float');
 }
 .asymmetric {
   @include float-span(2, 2);
