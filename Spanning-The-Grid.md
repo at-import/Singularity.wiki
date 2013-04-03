@@ -27,7 +27,7 @@ The Grid Span mixin also takes optional inputs to allow you to override the glob
 ```scss
 $grids: 1 2 3 4 5;
 $gutters: 1/3;
-$output: 'float';
+$output: 'isolation';
 
 // Overrides the global Grid context provided by $grids with a 12 column symmetric grid
 .override-grid-symmetric {
@@ -46,12 +46,12 @@ $output: 'float';
 
 // Overrides the global Output Style context provided by $output the Isolation output style
 .override-output-style {
-  @include grid-span(1, 2, $output-style: 'isolation');
+  @include grid-span(1, 2, $output-style: 'float');
 }
 
 // Overrides the global Grid context provided by $grids with a 12 column symmetric grid, the global Gutter context by $gutters with a .25 gutter, and the global Output Style context provided by $output with the Isolation output style
 .override-all-the-things {
-  @include grid-span(1, 2, 12, .25, 'isolation');
+  @include grid-span(1, 2, 12, .25, 'float');
 }
 ```
 
