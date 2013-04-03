@@ -24,6 +24,18 @@ If you'd like to create a new project using Singularity, in the directory you wo
 
 This will create a new Compass project for you with Singularity set up and ready to go.
 
+### Using with an Existing Project
+
+If you already have a project made and you'd like to use Singularity with it, add the following to your `config.rb` file:
+
+`require 'singularitygs'`
+
+Then, add the following to your Sass file towards the top:
+
+`@import "singularitygs";`
+
+If you would like to use [`grid-toggle`](https://github.com/Team-Sass/Singularity/wiki/Creating-Grids#visualizing-your-grids) to visualize your grids, you will need to download the `grid.js` file separately from [here](https://github.com/Team-Sass/Singularity/blob/1.x.x/templates/project/grid.js).
+
 ### Legacy Internet Explorer Support
 
 If you plan on supporting IE6 and IE7, you are going to need to also include the Box Sizing polyfill. In the root of your project's folder, at the same level as the directory that holds your stylesheets, type the following:
