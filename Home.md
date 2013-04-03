@@ -4,6 +4,7 @@ Singularity is a next generation grid framework built from the ground up to be r
   * [Symmetric Grids](https://github.com/Team-Sass/Singularity/wiki/Creating-Grids#symmetric-grids)
   * [Asymmetric Grids](https://github.com/Team-Sass/Singularity/wiki/Creating-Grids#asymmetric-grids)
   * [Responsive Grids](https://github.com/Team-Sass/Singularity/wiki/Creating-Grids#responsive-grids)
+  * [Visualizing Your Grids](https://github.com/Team-Sass/Singularity/wiki/Creating-Grids#visualizing-your-grids)
 2. [Output Styles](https://github.com/Team-Sass/Singularity/wiki/Output-Styles)
   * [Isolation](https://github.com/Team-Sass/Singularity/wiki/Output-Styles#isolation)
   * [Float](https://github.com/Team-Sass/Singularity/wiki/Output-Styles#float)
