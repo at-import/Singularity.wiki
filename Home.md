@@ -7,6 +7,7 @@ Singularity is a next generation grid framework built from the ground up to be r
       * [Using with an Existing Project](https://github.com/Team-Sass/Singularity/wiki/Installation#using-with-an-existing-project)
       * [Legacy Internet Explorer Support](https://github.com/Team-Sass/Singularity/wiki/Installation#legacy-internet-explorer-support)
       * [Singularity Demos](https://github.com/Team-Sass/Singularity/wiki/Installation#singularity-demos)
+  * [Staying on 0.x](https://github.com/Team-Sass/Singularity/wiki/Installation#staying-on-0x)
 2. [Creating Grids](https://github.com/Team-Sass/Singularity/wiki/Creating-Grids)
   * [Symmetric Grids](https://github.com/Team-Sass/Singularity/wiki/Creating-Grids#symmetric-grids)
   * [Asymmetric Grids](https://github.com/Team-Sass/Singularity/wiki/Creating-Grids#asymmetric-grids)
