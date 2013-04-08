@@ -49,3 +49,13 @@ This will install [Christian Schaefer's Box Sizing Polyfill](https://github.com/
 If you would like to see demos of Singularity for both the [Isolation](https://github.com/Team-Sass/Singularity/wiki/Output-Styles#isolation) and [Float](https://github.com/Team-Sass/Singularity/wiki/Output-Styles#float) Output Styles, type in the following to create a new Demo project:
 
 `compass create sgs-demos -r singularitygs --using singularitygs/demos`
+
+## Staying on 0.x
+
+If, for some reason, you'd like to stay on Singularity 0.x, you are going to need to install and configure [Bundler](http://gembundler.com/). If you are going to be using Bundler, be sure to include _all_ Compass Extensions and the versions you'd like to stay at in order to have them all available. Your Gemfile including Singularity could look something like the following:
+
+```ruby
+gem 'singularitygs', '~>0.0.17'
+```
+
+Once you've set up your Gemfile, run `bundle install` to install the Gem versions and lock in the dependencies. Then, to compile your Sass, instead of running `compass watch`, you'd run `bundle exec compass watch`, which will run Compass Watch using only the gems that are locked in.
