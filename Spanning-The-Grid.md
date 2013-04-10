@@ -20,7 +20,11 @@ $output: 'float';
 }
 ```
 
-### Context Overrides
+### Grid Span Options
+
+Finally, some Output Styles may have additional options that need to be taken into consideration. See the [Output Styles](https://github.com/Team-Sass/Singularity/wiki/Output-Styles) documentation to see if an output has additional options it supports that should be passed in. If one does, simply pass the needed options in to the Grid Span mixin using the `$options` variable.
+
+## Context Overrides
 
 The Grid Span mixin also takes optional inputs to allow you to override the global contexts for grids, gutters, and output styles on an as-needed basis. The first optional parameter, `$grid`, overrides the global grid context, `$gutter` the global gutter context, and `$output-style` the global output style context. Some examples of overriding are presented below:
 
@@ -55,9 +59,34 @@ $output: 'isolation';
 }
 ```
 
-### Grid Span Options
+### Group Context Overrides
 
-Finally, some Output Styles may have additional options that need to be taken into consideration. See the [Output Styles](https://github.com/Team-Sass/Singularity/wiki/Output-Styles) documentation to see if an output has additional options it supports that should be passed in. If one does, simply pass the needed options in to the Grid Span mixin using the `$options` variable.
+If you are going to be overriding contexts for multiple Grid Spans near each other, it may be easier to override them as a group. To accomplish this, there is a `layout` mixin that takes three parameters, `$grid`, `$gutter`, and `$output-style`. Any of the parameters your pass in will replace their global context while inside the mixin, any you don't will inherit the global context. You can also nest `layout` mixins; the context will inherit up the chain. While inside of a `layout` mixin, if you override the context in your `grid-span` call, that will take precedence.
+
+```scss
+$grids: 12;
+$gutters: 1/3
+
+#foo {
+  // Grid context: 12
+  // Gutter context: 1/3
+  // Output Style: Isolation
+  @include grid-span(3, 1);
+
+  @include layout(2 8 2) {
+    // Grid context: 2 8 2
+    // Gutter context: 1/3
+    // Output Style: Isolation
+    @include grid-span(1, 2);
+
+    @include layout($gutter: .25) {
+      // Grid context: 2 8 2
+      // Gutter context: .25
+      // Output Style: Isolation
+      @include grid-span(2, 2);
+  }
+}
+```
 
 ## Output Span
 
