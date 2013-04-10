@@ -82,8 +82,8 @@ $gutters: 1/3
     @include layout($gutter: .25) {
       // Grid context: 2 8 2
       // Gutter context: .25
-      // Output Style: Isolation
-      @include grid-span(2, 2);
+      // Output Style: Float
+      @include grid-span(2, 2, $output-style: 'float');
   }
 }
 ```
