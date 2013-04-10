@@ -65,7 +65,7 @@ If you are going to be overriding contexts for multiple Grid Spans near each oth
 
 ```scss
 $grids: 12;
-$gutters: 1/3
+$gutters: 1/3;
 
 #foo {
   // Grid context: 12
