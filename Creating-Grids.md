@@ -66,4 +66,6 @@ Once you've created your grids, it's nice to be able to visualize them. Singular
 
 If you'd like to be able to toggle your grid on and off, the `grid-toggle` mixin can be used. The `grid-toggle` mixin should not be used from within a a selector; it will write its own. Then, on your Body element, add `data-development-grid="hide"` to have the grid off by default, or `data-development-grid="show"` to have the grid on by default. Finally, attach `grid.min.js` to your page, and you'll be able to toggle the grid on and off by pressing `g`. If you would like to change the tag that the grid gets used on, simply apply that data attribute on another selector, and edit `grid.js`'s selector to suite your needs.
 
+### Grid backgrounds may be inaccurate
+
 **IT IS IMPORTANT TO NOTE** that CSS Gradients are not 100% reliable visualizations of your grid, so do not be concerned if your items do not line up to the visualization. If they are off by a little bit, assume that they are aligned correctly and your visualization is off. Webkit browsers, and especially Google Chrome, seem to be the worst with the gradients, whereas Firefox seems to be the best.
