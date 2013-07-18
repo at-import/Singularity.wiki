@@ -2,7 +2,7 @@ In Singularity, Grids are an expression of pieces of a whole. Grids are a combin
 
 You can set `$grids` either as a single number to create that number of equal sized columns (which we will refer to as symmetric grids), or a list of numbers (including decimals) to describe the relational size of one column to another (which we will refer to as asymmetric grids). Gutters, on the other hand, can only be set to a single number (again, decimals included). The size for gutters is in relation to a column of size 1 in your grid; for symmetric grids, each column is considered a size 1 column, for asymmetric grids it's based on a calculated size 1 column, even if you do not have a column sized 1.
 
-### Symmetric Grids
+## Symmetric Grids
 
 As an example to undersand the `$grids` and `$gutters`, let's take a look at a standard 12 column symmetric grid similar to the [12 column 960 grid](http://960.gs/demo.html). In the 960 grid, each column is 60px wide with 10px gutter on each side, giving it a total of 20px gutter. If we write that as a ratio, we've got 60px:20px, which can be reduced to a 3:1 ratio. So, the way we can write this using Singularity is as follows:
 
@@ -17,7 +17,7 @@ This creates a beautiful grid for us that looks like this:
 
 The slight difference between 960's grid and Singularity's grid is that Singularity doesn't make assumptions about your container, and the gutters on the far edges actually reduce the total container as opposed to being true gutters.
 
-### Asymmetric Grids
+## Asymmetric Grids
 
 Now, imagine we wanted a triptych layout using that same 12 columns. We can imagine we'd want the two outer pieces to be the same size, and have the inner piece be larger. Now, instead of remembering what the span for each piece is of the triptych is, we can build a grid that has that built in! We can do it more effectively by using asymmetric grids! An example of an asymmetric grid for this could look like this:
 
@@ -60,11 +60,64 @@ $gutters: .25;
 $gutters: add-gutter(1/3 at 900px);
 ```
 
+## Gutter Styles
+
+Singularity's gutters, by default, are fluid and based on a column of size 1, and are set in the opposite direction of your writing direction (to the right for `'ltr'` grids and to the left for `'rtl'` grids). While this will work for most grids, sometimes a design calls for the gutter to be split on either side of a column or for the gutters to be a fixed width. By setting `$gutter-styles`, you can achieve this in Singularity.
+
+`$gutter-styles` works in the same way as `$grids` and `$gutters` do; you can set a single option or a series of options by using the `add-gutter-style()` function. The default for `$gutter-styles` is `'opposite'`, which is assumed throughout Singularity; however, you can change it to `'split'` for [split gutters](Creating-Grids#split-gutters), `'fixed'` for [fixed width gutters](Creating-Grids#fixed-gutters), or `'split' 'fixed'` for fixed width gutters whose width is evenly split on either side of the column.
+
+### Split Gutters
+
+In Singularity, the full width of a gutter is normally placed on the opposite side of your writing direction. If, however, you would like to split the gutter's full width evenly on either side of a column, you can do so by setting the following:
+
+```scss
+$gutter-styles: 'split';
+```
+
+### Fixed Gutters
+
+In Singularity, the default way gutters are defined is as a ratio to a column of size 1, creating fluid grids. There are times, however, when fixed width gutters would be preferred. There are two ways of defining fixed width gutters in Singularity: either by betting the gutter definition in a different unit than your grid definitions, or by setting the gutter style to fixed (which can be combined with `'split'`):
+
+```scss
+// This will create a 5 column symmetric grid with fixed 1em gutters to one side of a column
+$grids: 5;
+$gutters: 1em;
+```
+
+```scss
+// This will create a 3 column asymmetric grid with fixed 15px gutters to one side of a column
+$grids: 40px 80px 120px; // Will be calculated as ratios to each other in Singularity
+$gutters: 15px;
+$gutter-styles: 'fixed';
+```
+
+```scss
+// This will create a 6 column symmetric grid with fixed .5em gutters on either side of a column
+$grids: 6;
+$gutters: 1em;
+$gutter-styles: 'split';
+```
+
+```scss
+// This will create a 4 column asymmetric grid with .75em gutters on either side of a column
+$grids: 2em 5em 5em 3em; // Will be calculated as ratios to each other in Singularity
+$gutters: 1.5em;
+$gutter-styles: 'split' 'fixed'
+```
+
+When using fixed gutter grids, padding is added instead of margins. As such, it is imperative that your are utilizing [`box-sizing: border-box`](https://github.com/Team-Sass/Singularity/wiki/Output-Options#box-sizing-border-box).
+
 ## Visualizing Your Grids
 
 Once you've created your grids, it's nice to be able to visualize them. Singularity comes with two ways to visualize your grid, the `background-grid` mixin and the `grid-toggle` mixin and accompanying `grid.min.js`. The first is a simple mixin you can apply to any element to have a visualization of your grid built out using CSS3 Gradients. If you do not pass anything into it, it will build a visualization based off of your set `$grids` and `$gutters`. If you are utilizing Responsive Grids, it will create visualizations of your grid at your `$grids`' breakpoints. If you would like more control over visualization gets built, you can pass in your own grid, gutter, or color (in that order) into both the `background-grid` and `grid-toggle` mixins. The default color for the grid is `Chocolate`. You can change this color by either passing a color, or setting the `$background-grid-color` variable.
 
 If you'd like to be able to toggle your grid on and off, the `grid-toggle` mixin can be used. The `grid-toggle` mixin should not be used from within a a selector; it will write its own. Then, on your Body element, add `data-development-grid="hide"` to have the grid off by default, or `data-development-grid="show"` to have the grid on by default. Finally, attach `grid.min.js` to your page, and you'll be able to toggle the grid on and off by pressing `g`. If you would like to change the tag that the grid gets used on, simply apply that data attribute on another selector, and edit `grid.js`'s selector to suite your needs.
+
+To install the grid toggle JavaScript, run the following from your command line:
+
+```bash
+compass install singularitygs/grid-toggle
+```
 
 ### Grid backgrounds may be inaccurate
 
