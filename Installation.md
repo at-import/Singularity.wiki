@@ -48,7 +48,7 @@ If you would like to use [`grid-toggle`](https://github.com/Team-Sass/Singularit
 
 If you plan on supporting IE6 and IE7, you are going to need to also include the Box Sizing polyfill. In the root of your project's folder, at the same level as the directory that holds your stylesheets, type the following:
 
-`compass install singularitygs/box-sizing`
+`bundle exec compass install singularitygs/box-sizing`
 
 This will install [Christian Schaefer's Box Sizing Polyfill](https://github.com/Schepp/box-sizing-polyfill) with [Suzi Arnold's PHP Wrapper](https://github.com/suzi) to allow you to use `box-sizing: border-box` on IE6 and IE7, making your fluid grids awesome there too. Remember to change `$legacy-support-for-ie6` and/or `$legacy-support-for-ie7` to `true`.
 
@@ -56,7 +56,7 @@ This will install [Christian Schaefer's Box Sizing Polyfill](https://github.com/
 
 If you would like to see demos of Singularity for both the [Isolation](https://github.com/Team-Sass/Singularity/wiki/Output-Styles#isolation) and [Float](https://github.com/Team-Sass/Singularity/wiki/Output-Styles#float) Output Styles, type in the following to create a new Demo project:
 
-`compass create sgs-demos -r singularitygs --using singularitygs/demos`
+`bundle exec compass create sgs-demos -r singularitygs --using singularitygs/demos`
 
 ## Staying on 0.x
 
