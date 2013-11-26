@@ -28,7 +28,7 @@ Once you have done so, run `bundle install` to install your dependencies, and re
 
 If you'd like to create a new project using Singularity, in the directory you would like to create the project, type in the following:
 
-`compass create {project name} -r singularitygs --using singularitygs`
+`bundle exec compass create {project name} -r singularitygs --using singularitygs`
 
 This will create a new Compass project for you with Singularity set up and ready to go.
 
