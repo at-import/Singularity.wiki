@@ -2,19 +2,27 @@ Singularity is a next generation grid framework built from the ground up to be r
 
 ## Requirements
 
-Singularity is a Compass extension, so you're going to need both Sass and Compass installed. If you do not already have them installed, please read [Installing Sass and Compass Across All Platforms](http://snugug.com/musings/installing-sass-and-compass-across-all-platform).
+Singularity is a Compass extension, so you're going to need both Sass and Compass installed. If you do not already have them installed, please read [Installing Sass and Compass Across All Platforms](http://snugug.com/musings/installing-sass-and-compass-across-all-platform). Singularity 2.1.x requires *Sass 3.2.x* and *Compass 0.12.x* and is *incompatible with Sass 3.3.x*.
+
+**It is HIGHLY RECOMMENDED that you run all Sass and Compass commands through [Bundler](http://bundler.io/)**
 
 If you are using [CodeKit](http://incident57.com/codekit/), you are going to need to both follow the above linked instructions to install the actual Sass and Compass gems, as well as tell CodeKit to use those gems. To do so, open up CodeKit's preferences, go to Languages, and click on Compass. There will be an "Advanced Compiler Settings" section. Under that section, switch to "Use the Compass executable at this path:" option; a popup should open inside of `/usr/bin`. From there, look for `compass` and select that. You will now be able to use Compass extensions with CodeKit. Your CodeKit Compass settings should now look like this:
 
 ![CodeKit Compass settings](http://f.cl.ly/items/320z0n1b1b2Q2Q0P351R/Screen%20Shot%202013-04-03%20at%202.14.30%20PM.png)
 
+**BE AWARE that CodeKit (and most other GUI compilers) does not support Bundler usage and are therefore NOT RECOMMENDED**
+
 ## Installation
 
-Once you have Sass and Compass installed, installing Singularity is easy Simply open up your Terminal if you're on a Mac or Unix computer, or Command Prompt with Ruby if you're on a Windows computer, and type in the following:
+The preferred way to install and use Singularity is through Bundler. To do so, add the following to your Gemfile (Sass and Compass are provided to ensure the correct versions are used):
 
-`gem install singularitygs`
+```ruby
+gem "sass", "~>3.2.0"
+gem "compass", "~>0.12.0"
+gem "singularitygs", "~>1.1.2"
+```
 
-If you are on an Mac or Unix computer, you may need to append that command with `sudo `, and then type in your password to continue. The following installation instructions must be done from the command line.
+Once you have done so, run `bundle install` to install your dependencies, and remember to run all of your compilation through `bundle exec`.
 
 ### Creating a New Project with Singularity
 
