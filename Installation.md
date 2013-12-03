@@ -14,7 +14,7 @@ If you are using [CodeKit](http://incident57.com/codekit/), you are going to nee
 
 ## Installation
 
-The preferred way to install and use Singularity is through Bundler. To do so, add the following to your Gemfile (Sass and Compass are provided to ensure the correct versions are used):
+The preferred way to install and use Singularity is through Bundler. To do so, add the following to your [Gemfile](http://bundler.io/v1.5/gemfile.html) (Sass and Compass are provided to ensure the correct versions are used):
 
 ```ruby
 gem "sass", "~>3.2.0"
