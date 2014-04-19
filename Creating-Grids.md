@@ -148,16 +148,30 @@ $gutter-styles: 'fixed';
 
 ```scss
 // This will create a 6 column symmetric grid with fixed .5em gutters on either side of a column
+
+// Singularity 1.0 Syntax
 $grids: 6;
 $gutters: 1em;
 $gutter-styles: 'split';
+
+// Singularity 1.2 Syntax
+@include add-grid(6);
+@include add-gutter(1em);
+@include sgs-change('gutter styles', 'split');
 ```
 
 ```scss
 // This will create a 4 column asymmetric grid with .75em gutters on either side of a column
+
+// Singularity 1.0 Syntax
 $grids: 2em 5em 5em 3em; // Will be calculated as ratios to each other in Singularity
 $gutters: 1.5em;
 $gutter-styles: 'split' 'fixed'
+
+// Singularity 1.2 Syntax
+@include add-grid(2em 5em 5em 3em);
+@include add-gutter(1.5em);
+@include sgs-change('gutter styles', 'split' 'fixed');
 ```
 
 When using fixed gutter grids, padding is added instead of margins. As such, it is imperative that your are utilizing [`box-sizing: border-box`](https://github.com/Team-Sass/Singularity/wiki/Output-Options#box-sizing-border-box).
