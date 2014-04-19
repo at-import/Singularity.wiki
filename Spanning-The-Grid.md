@@ -36,9 +36,16 @@ Finally, some Output Styles may have additional options that need to be taken in
 The Grid Span mixin also takes optional inputs to allow you to override the global contexts for grids, gutters, and output styles on an as-needed basis. The first optional parameter, `$grid`, overrides the global grid context, `$gutter` the global gutter context, and `$output-style` the global output style context. Some examples of overriding are presented below:
 
 ```scss
+// Singularity 1.0 Syntax
 $grids: 1 2 3 4 5;
 $gutters: 1/3;
 $output: 'isolation';
+
+// Singularity 1.2 Syntax
+@include add-grid(1 2 3 4 5);
+@include add-gutter(1/3);
+@include sgs-change('output', 'isolation');
+
 
 // Overrides the global Grid context provided by $grids with a 12 column symmetric grid
 .override-grid-symmetric {
@@ -71,8 +78,14 @@ $output: 'isolation';
 If you are going to be overriding contexts for multiple Grid Spans near each other, it may be easier to override them as a group. To accomplish this, there is a `layout` mixin that takes three parameters, `$grid`, `$gutter`, and `$output-style`. Any of the parameters your pass in will replace their global context while inside the mixin, any you don't will inherit the global context. You can also nest `layout` mixins; the context will inherit up the chain. While inside of a `layout` mixin, if you override the context in your `grid-span` call, that will take precedence.
 
 ```scss
+// Singularity 1.0 Syntax
 $grids: 12;
 $gutters: 1/3;
+
+// Singularity 1.2 Syntax
+@include add-grid(12);
+@include add-gutter(1/3);
+
 
 #foo {
   // Grid context: 12
@@ -104,8 +117,14 @@ $gutters: 1/3;
 `isolation-span` is nearly identical to `grid-span`, with the exception that the third argument is `$clear` instead of `$grid`, allowing for easier control over the clear direction. `$grid` and `$gutter` are also available for you to pass in as in the normal `grid-span`.
 
 ```scss
+// Singularity 1.0 Syntax
 $grids: 1 3 5 7 9;
 $gutters: 1/3;
+
+// Singularity 1.2 Syntax
+@include add-grid(1 3 5 7 9);
+@include add-gutter(1/3);
+
 
 // Simplifies use of $options for Isolation Output Style
 #foo {
@@ -136,8 +155,13 @@ $gutters: 1/3;
 `float-span` is functionally identical to `grid-span` for asymmetric grids, but has some additions for symmetric grids. Because the common way to work with symmetric grids when using the Float output method is to walk along a row, and each column is the same width, when using `float-span` and a symmetric grid, `$location` is optional. Additionally, you can pass either `'last'` or `'omega'` in for `$location` in the call and `float-span` will make sure that item is the last in the row. You can also pass in either `'first'` or `'alpha'` to `$location` to force a new row to start.
 
 ```scss
+// Singularity 1.0 Syntax
 $grids: 12;
 $gutters: 1/3;
+
+// Singularity 1.2 Syntax
+@include add-grid(12);
+@include add-gutter(1/3);
 
 // Symmetric Grid, can call with only span!
 .span {
@@ -169,8 +193,13 @@ $gutters: 1/3;
   @include float-span(3, $grid: 5, $gutter: .25);
 }
 
+// Singularity 1.0 Syntax
 $grids: 2 8 2;
 $gutters: 1/3;
+
+// Singularity 1.2 Syntax
+@include add-grid(2 8 2);
+@include add-gutter(1/3);
 
 // Asymmetric grids need location included, making it nearly identical to grid-span
 .asymmetric {
