@@ -4,6 +4,14 @@ In addition to [Output Styles](https://github.com/Team-Sass/Singularity/wiki/Out
 
 Along with Output Styles, the direction of your grid is an important determining factor of your output. Singularity offers a `$direction` variable that can be set to either `'ltr'` for left-to-right, `'rtl'` for right-to-left, or `'both'` for both left-to-right and right-to-left grids. The default direction on the web is left-to-right, and as such that is our default. For both Float and Isolation Output Styles, if you choose `'rtl'` or `'both'`, a selector `[dir="rtl"] &` will be written to apply styles when the language is right-to-left. This is done as it is the [HTML Standard](http://www.w3.org/TR/html401/struct/dirlang.html) for determining direction.
 
+**Singularity 1.2 Syntax**
+```scss
+// All global variables are now set with the 'sgs-change' mixin.
+
+@include sgs-change('direction', 'ltr');
+@include sgs-change('direction', 'both');
+```
+
 ### Box Sizing: Border Box
 
 We highly highly encourage everyone to use `box-sizing: border-box` when working with responsive and fluid grids. If you haven't heard of it, Paul Irish has a [great writeup on Border Box](http://paulirish.com/2012/box-sizing-border-box-ftw/) and why it's simply the bee's knees. We highly encourage you to use the method outlined by Paul in that article, with the following Compass twist:
