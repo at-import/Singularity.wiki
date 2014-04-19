@@ -5,9 +5,16 @@ Singularity is what we like to call a semantic grid system, meaning that instead
 The key to spanning your grid is to use the `grid-span` mixin. The two inputs that are needed are `$span` and `$location` referring to how many columns you want to span, and what column you would like to start your calculation at. This combination of number of columns you are spanning and where you are starting your calculation from is your grid span. For [symmetric grids](https://github.com/Team-Sass/Singularity/wiki/Creating-Grids#symmetric-grids), `$location` will not necessarily determine the total width of your grid span, but it is very important for [asymmetric grids](https://github.com/Team-Sass/Singularity/wiki/Creating-Grids#asymmetric-grids) as the width of your grid span will change depending where on the grid you are. That being said, it is also important to know how your chosen [output style](https://github.com/Team-Sass/Singularity/wiki/Output-Styles) will use both `$span` and `$location`. Let's take a look at a few examples:
 
 ```scss
+// Singularity 1.0 Syntax
 $grids: 1 2 3 4 5;
 $gutters: 1/3;
 $output: 'float';
+
+// Singularity 1.2 Syntax
+@include add-grid(1 2 3 4 5);
+@include add-gutter(1/3);
+@include sgs-change('output', 'float');
+
 
 // Span 1 column, starting at the 2nd column
 .span-1-2 {
