@@ -6,9 +6,15 @@ You can set `$grids` either as a single number to create that number of equal si
 
 As an example to undersand the `$grids` and `$gutters`, let's take a look at a standard 12 column symmetric grid similar to the [12 column 960 grid](http://960.gs/demo.html). In the 960 grid, each column is 60px wide with 10px gutter on each side, giving it a total of 20px gutter. If we write that as a ratio, we've got 60px:20px, which can be reduced to a 3:1 ratio. So, the way we can write this using Singularity is as follows:
 
+
 ```scss
+// Singularity 1.0 Syntax
 $grids: 12;
 $gutters: 1/3;
+
+// Singularity 1.2 Syntax
+@include add-grid(12);
+@include add-gutter(1/3);
 ```
 
 This creates a beautiful grid for us that looks like this:
@@ -22,8 +28,13 @@ The slight difference between 960's grid and Singularity's grid is that Singular
 Now, imagine we wanted a triptych layout using that same 12 columns. We can imagine we'd want the two outer pieces to be the same size, and have the inner piece be larger. Now, instead of remembering what the span for each piece is of the triptych is, we can build a grid that has that built in! We can do it more effectively by using asymmetric grids! An example of an asymmetric grid for this could look like this:
 
 ```scss
+// Singularity 1.0 Syntax
 $grids: 2 8 2;
 $gutters: 1/3;
+
+// Singularity 1.2 Syntax
+@include add-grid(2 8 2);
+@include add-gutter(1/3);
 ```
 
 ![12 "column" triptych asymmetric](http://f.cl.ly/items/1h2D3C3B3l1r1J3e3x3m/Screen%20Shot%202013-04-01%20at%207.16.38%20PM.png)
@@ -35,6 +46,7 @@ Responsive Grids are an advanced way to automatically change your global grid an
 By default, we assume that you are following best practices and are building Mobile First. If, however, you aren't, you can set `$mobile-first: false;` to switch the Responsive Grid assumptions. **Be aware** that if you are not building Mobile First, you will probably want to change [Breakpoint's](https://github.com/Team-Sass/breakpoint) `$breakpoint-default-feature` to `max-width`; Singularity will not make that switch for you automatically. If you're building Mobile First, you start with your smallest grid and gutter first, then use the `add-grid()` or `add-gutter()` functions to add either at a given size. The size will either be correspond to a `min-width` or `max-width` media query depending on if you are building Mobile First or not. The context will change when inside a `min-width` or `max-width` media query that matches. If you are within an [Or Query](https://github.com/Team-Sass/breakpoint/wiki/Advanced-Media-Queries#or-queries), if any of the queries match, Singularity considers that a match and the context will change. It's easier to see an example, so here is a Mobile First one!
 
 ```scss
+// Singularity 1.0 Syntax
 $grids: 3;
 $grids: add-grid(6 at 500px);
 $grids: add-grid(12 at 700px);
@@ -43,11 +55,23 @@ $grids: add-grid(1 3 5 7 9 at 1100px);
 
 $gutters: 1/3;
 $gutters: add-gutter(.25 at 900px);
+
+
+// Singularity 1.2 Syntax
+@include add-grid(3);
+@include add-grid(6 at 500px);
+@include add-grid(12 at 700px);
+@include add-grid(2 8 2 at 900px);
+@include add-grid(1 3 5 7 9 at 1100px);
+
+@include add-gutter(1/3);
+@include add-gutter(.25 at 900px);
 ```
 
 In the above example, there are 5 grid contexts, a combination of symmetric and asymmetric grids, and 2 gutter contexts. We start with the basic grid and gutter contexts, and then at `min-width: 500px` the grid context changes to a 6 column symmetric grid but the gutter context stays the same. At `min-width: 700px` the grid context again changes, this time to a 12 column symmetric grid, again with the gutter context staying the same. At `min-width: 900px` both the grid and gutter contexts change, to a 2 8 2 asymmetric grid and a .25 gutter respectively. At `min-width: 1100px` the grid context changes to a 1 3 5 7 9 asymmetric grid, with the gutter context staying at .25. The Desktop First version of the above would look like this, substituting out `min-width` with `max-width`.
 
 ```scss
+// Singularity 1.0 Syntax
 $mobile-first: false;
 
 $grids: 1 3 5 7 9;
@@ -58,6 +82,19 @@ $grids: add-grid(3 at 500px);
 
 $gutters: .25;
 $gutters: add-gutter(1/3 at 900px);
+
+
+// Singularity 1.2 Syntax
+@include sgs-change('mobile first', false);
+
+@include add-grid(1 3 5 7 9);
+@include add-grid(2 8 2 at 1100px);
+@include add-grid(12 at 900px);
+@include add-grid(6 at 700px);
+@include add-grid(3 at 500px);
+
+@include add-gutter(.25);
+@include add-gutter(1/3 at 900px);
 ```
 
 ## Gutter Styles
@@ -71,7 +108,11 @@ Singularity's gutters, by default, are fluid and based on a column of size 1, an
 In Singularity, the full width of a gutter is normally placed on the opposite side of your writing direction. If, however, you would like to split the gutter's full width evenly on either side of a column, you can do so by setting the following:
 
 ```scss
+// Singularity 1.0 Syntax
 $gutter-styles: 'split';
+
+// Singularity 1.2 Syntax
+@include sgs-change('gutter styles', 'split');
 ```
 
 ### Fixed Gutters
@@ -80,15 +121,29 @@ In Singularity, the default way gutters are defined is as a ratio to a column of
 
 ```scss
 // This will create a 5 column symmetric grid with fixed 1em gutters to one side of a column
+
+// Singularity 1.0 Syntax
 $grids: 5;
 $gutters: 1em;
+
+
+// Singularity 1.2 Syntax
+@include add-grid(5);
+@include add-gutter(1em);
 ```
 
 ```scss
 // This will create a 3 column asymmetric grid with fixed 15px gutters to one side of a column
+
+// Singularity 1.0 Syntax
 $grids: 40px 80px 120px; // Will be calculated as ratios to each other in Singularity
 $gutters: 15px;
 $gutter-styles: 'fixed';
+
+// Singularity 1.2 Syntax
+@include add-grid(40px 80px 120px);
+@include add-gutter(15px);
+@include sgs-change('gutter styles', 'fixed');
 ```
 
 ```scss
