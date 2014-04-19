@@ -2,6 +2,14 @@ While the heart of a grid system is the width calculation, that number is not as
 
 In the same way that we use `$grids` and `$gutters` to set their global context, we use `$output` to set the global Output Style context. The default Output Style is Isolation. Switching between Output Styles is as easy as setting either `$output: 'float';` or `$output: 'isolation';`.
 
+**Singularity 1.2 Syntax**
+```scss
+// All global variables are now set with the 'sgs-change' mixin.
+
+@include sgs-change('output', 'float');
+@include sgs-change('output', 'isolation');
+```
+
 ### Isolation
 
 The Isolation method is based on the method proposed by John Albin Wilkins in [Responsive Design's Dirty Little Secret](http://palantir.net/blog/responsive-design-s-dirty-little-secret). It uses both the number of columns you'd like to span and what column you start at to isolate an element in place along your grid, then applying float clears builds rows. The advantage to this method is two fold; first and foremost, it helps to seriously reduce visual inconsistency produced by percentage rounding errors common in many browsers (most prominently, Desktop Safari and mobile Webkit browsers), and secondarily, it combines both positioning and sizing, mostly eliminating the need to use traditional push and pull functions.
