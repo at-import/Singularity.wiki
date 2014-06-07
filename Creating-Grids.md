@@ -101,7 +101,7 @@ $gutters: add-gutter(1/3 at 900px);
 
 Singularity's gutters, by default, are fluid and based on a column of size 1, and are set in the opposite direction of your writing direction (to the right for `'ltr'` grids and to the left for `'rtl'` grids). While this will work for most grids, sometimes a design calls for the gutter to be split on either side of a column or for the gutters to be a fixed width. By setting `$gutter-styles`, you can achieve this in Singularity.
 
-`$gutter-styles` works in the same way as `$grids` and `$gutters` do; you can set a single option or a series of options by using the `add-gutter-style()` function. The default for `$gutter-styles` is `'opposite'`, which is assumed throughout Singularity; however, you can change it to `'split'` for [split gutters](Creating-Grids#split-gutters), `'fixed'` for [fixed width gutters](Creating-Grids#fixed-gutters), or `'split' 'fixed'` for fixed width gutters whose width is evenly split on either side of the column.
+`$gutter-styles` works in the same way as `$grids` and `$gutters` do; you can set a single option or a series of options by using the `add-gutter-style()` mixin. The default for `$gutter-styles` is `'opposite'`, which is assumed throughout Singularity; however, you can change it to `'split'` for [split gutters](Creating-Grids#split-gutters), `'fixed'` for [fixed width gutters](Creating-Grids#fixed-gutters), or `'split' 'fixed'` for fixed width gutters whose width is evenly split on either side of the column.
 
 ### Split Gutters
 
@@ -112,7 +112,7 @@ In Singularity, the full width of a gutter is normally placed on the opposite si
 $gutter-styles: 'split';
 
 // Singularity 1.2 Syntax
-@include sgs-change('gutter styles', 'split');
+@include add-gutter-style('split');
 ```
 
 ### Fixed Gutters
