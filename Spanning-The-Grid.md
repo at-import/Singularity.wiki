@@ -75,7 +75,7 @@ $output: 'isolation';
 
 ### Group Context Overrides
 
-If you are going to be overriding contexts for multiple Grid Spans near each other, it may be easier to override them as a group. To accomplish this, there is a `layout` mixin that takes three parameters, `$grid`, `$gutter`, and `$output-style`. Any of the parameters your pass in will replace their global context while inside the mixin, any you don't will inherit the global context. You can also nest `layout` mixins; the context will inherit up the chain. While inside of a `layout` mixin, if you override the context in your `grid-span` call, that will take precedence.
+If you are going to be overriding contexts for multiple Grid Spans near each other, it may be easier to override them as a group. To accomplish this, there is a `layout` mixin that takes three parameters, `$grid`, `$gutter`, `$output-style`, and `$gutter-style`. Any of the parameters your pass in will replace their global context while inside the mixin, any you don't will inherit the global context. You can also nest `layout` mixins; the context will inherit up the chain. While inside of a `layout` mixin, if you override the context in your `grid-span` call, that will take precedence.
 
 ```scss
 // Singularity 1.0 Syntax
@@ -105,6 +105,28 @@ $gutters: 1/3;
       // Output Style: Float
       @include grid-span(2, 2, $output-style: 'float');
   }
+}
+```
+
+Singularity also provides the `layout-at` mixin, which works in a similar way to `layout` with the exception that it also takes a Breakpoint as an option, allowing one to specify a media query and layout to use all at once. The two arguments it takes are `$layout` and `$breakpoint`. The `$layout` argument can either be a grid definition, or it can be a map where the keys are the stringified versions of the `layout` mixin arguments (no `$`, dashes to spaces). The `$breakpoint` argument accepts any valid [Breakpoint](https://github.com/team-sass/breakpoint) media query as that is what will be called.
+
+```scss
+@include add-grid(12);
+@include add-gutter(1/3);
+
+.foo {
+  @include layout-at(2 4 6, 500px) {
+    // Everything in here will be wrapped in a `min-width: 500px` media query
+    //   and use a `2 4 6` grid with the Global Grid Context's `1/3` gutter
+  }
+
+  @include layout-at((
+      'grid': 1 3 5,
+      'gutter': .5
+    ), 700px) {
+      // Everything in here will be wrapped in a `min-width: 700px` media query
+      //   and use a `1 3 5` grid with `.5` gutter
+    }
 }
 ```
 
