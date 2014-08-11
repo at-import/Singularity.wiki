@@ -2,7 +2,7 @@ Singularity is a next generation grid framework built from the ground up to be r
 
 ## Requirements
 
-Singularity is a Compass extension, so you're going to need both Sass and Compass installed. If you do not already have them installed, please read [Installing Sass and Compass Across All Platforms](http://snugug.com/musings/installing-sass-and-compass-across-all-platform). Singularity 1.2.x requires *Sass 3.3.x*.
+Singularity is a Compass extension, so you're going to need both Sass and Compass installed. If you do not already have them installed, please read [Installing Sass and Compass Across All Platforms](http://snugug.com/musings/installing-sass-and-compass-across-all-platform). Singularity 1.2.x and greater requires a compiler *fully compatible with Ruby Sass 3.3.x or greater*.
 
 **It is HIGHLY RECOMMENDED that you run all Sass and Compass commands through [Bundler](http://bundler.io/)**
 
