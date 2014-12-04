@@ -2,7 +2,7 @@ While the heart of a grid system is the width calculation, that number is not as
 
 In the same way that we use `$grids` and `$gutters` to set their global context, we use `$output` to set the global Output Style context. The default Output Style is Isolation. Switching between Output Styles is as easy as setting either `$output: 'float';` or `$output: 'isolation';`.
 
-**Singularity 1.2 Syntax**
+**Singularity 1.2+ Syntax**
 ```scss
 // All global variables are now set with the 'sgs-change' mixin.
 
