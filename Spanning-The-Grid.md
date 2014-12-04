@@ -10,7 +10,7 @@ $grids: 1 2 3 4 5;
 $gutters: 1/3;
 $output: 'float';
 
-// Singularity 1.2 Syntax
+// Singularity 1.2+ Syntax
 @include add-grid(1 2 3 4 5);
 @include add-gutter(1/3);
 @include sgs-change('output', 'float');
@@ -41,7 +41,7 @@ $grids: 1 2 3 4 5;
 $gutters: 1/3;
 $output: 'isolation';
 
-// Singularity 1.2 Syntax
+// Singularity 1.2+ Syntax
 @include add-grid(1 2 3 4 5);
 @include add-gutter(1/3);
 @include sgs-change('output', 'isolation');
@@ -82,7 +82,7 @@ If you are going to be overriding contexts for multiple Grid Spans near each oth
 $grids: 12;
 $gutters: 1/3;
 
-// Singularity 1.2 Syntax
+// Singularity 1.2+ Syntax
 @include add-grid(12);
 @include add-gutter(1/3);
 
@@ -143,7 +143,7 @@ Singularity also provides the `layout-at` mixin, which works in a similar way to
 $grids: 1 3 5 7 9;
 $gutters: 1/3;
 
-// Singularity 1.2 Syntax
+// Singularity 1.2+ Syntax
 @include add-grid(1 3 5 7 9);
 @include add-gutter(1/3);
 
@@ -181,7 +181,7 @@ $gutters: 1/3;
 $grids: 12;
 $gutters: 1/3;
 
-// Singularity 1.2 Syntax
+// Singularity 1.2+ Syntax
 @include add-grid(12);
 @include add-gutter(1/3);
 
@@ -219,7 +219,7 @@ $gutters: 1/3;
 $grids: 2 8 2;
 $gutters: 1/3;
 
-// Singularity 1.2 Syntax
+// Singularity 1.2+ Syntax
 @include add-grid(2 8 2);
 @include add-gutter(1/3);
 
