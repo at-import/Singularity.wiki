@@ -12,7 +12,7 @@ As an example to undersand the `$grids` and `$gutters`, let's take a look at a s
 $grids: 12;
 $gutters: 1/3;
 
-// Singularity 1.2 Syntax
+// Singularity 1.2+ Syntax
 @include add-grid(12);
 @include add-gutter(1/3);
 ```
@@ -32,7 +32,7 @@ Now, imagine we wanted a triptych layout using that same 12 columns. We can imag
 $grids: 2 8 2;
 $gutters: 1/3;
 
-// Singularity 1.2 Syntax
+// Singularity 1.2+ Syntax
 @include add-grid(2 8 2);
 @include add-gutter(1/3);
 ```
@@ -57,7 +57,7 @@ $gutters: 1/3;
 $gutters: add-gutter(.25 at 900px);
 
 
-// Singularity 1.2 Syntax
+// Singularity 1.2+ Syntax
 @include add-grid(3);
 @include add-grid(6 at 500px);
 @include add-grid(12 at 700px);
@@ -84,7 +84,7 @@ $gutters: .25;
 $gutters: add-gutter(1/3 at 900px);
 
 
-// Singularity 1.2 Syntax
+// Singularity 1.2+ Syntax
 @include sgs-change('mobile first', false);
 
 @include add-grid(1 3 5 7 9);
@@ -111,7 +111,7 @@ In Singularity, the full width of a gutter is normally placed on the opposite si
 // Singularity 1.0 Syntax
 $gutter-styles: 'split';
 
-// Singularity 1.2 Syntax
+// Singularity 1.2+ Syntax
 @include add-gutter-style('split');
 ```
 
@@ -127,7 +127,7 @@ $grids: 5;
 $gutters: 1em;
 
 
-// Singularity 1.2 Syntax
+// Singularity 1.2+ Syntax
 @include add-grid(5);
 @include add-gutter(1em);
 ```
@@ -140,7 +140,7 @@ $grids: 40px 80px 120px; // Will be calculated as ratios to each other in Singul
 $gutters: 15px;
 $gutter-styles: 'fixed';
 
-// Singularity 1.2 Syntax
+// Singularity 1.2+ Syntax
 @include add-grid(40px 80px 120px);
 @include add-gutter(15px);
 @include sgs-change('gutter styles', 'fixed');
@@ -154,7 +154,7 @@ $grids: 6;
 $gutters: 1em;
 $gutter-styles: 'split';
 
-// Singularity 1.2 Syntax
+// Singularity 1.2+ Syntax
 @include add-grid(6);
 @include add-gutter(1em);
 @include sgs-change('gutter styles', 'split');
@@ -168,7 +168,7 @@ $grids: 2em 5em 5em 3em; // Will be calculated as ratios to each other in Singul
 $gutters: 1.5em;
 $gutter-styles: 'split' 'fixed'
 
-// Singularity 1.2 Syntax
+// Singularity 1.2+ Syntax
 @include add-grid(2em 5em 5em 3em);
 @include add-gutter(1.5em);
 @include sgs-change('gutter styles', 'split' 'fixed');
