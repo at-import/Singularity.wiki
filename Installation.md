@@ -18,8 +18,8 @@ The preferred way to install and use Singularity is through Bundler. To do so, a
 
 ```ruby
 gem "sass", "~>3.3"
-gem "compass", "~>1.0.0.rc.1"
-gem "singularitygs", "~>1.1.2"
+gem "compass", "~>1.0"
+gem "singularitygs", "~>1.4"
 ```
 
 Once you have done so, run `bundle install` to install your dependencies, and remember to run all of your compilation through `bundle exec`.
