@@ -178,7 +178,7 @@ When using fixed gutter grids, padding is added instead of margins. As such, it 
 
 ## Visualizing Your Grids
 
-Once you've created your grids, it's nice to be able to visualize them. Singularity comes with the `background-grid` mixin to allow you to do just that. It is a simple mixin you can apply to any element to have a visualization of your grid built out using CSS3 Gradients. If you do not pass anything into it, it will build a visualization based off of your set `grids` and `gutters`. If you are utilizing Responsive Grids, it will create visualizations of your grid at your `grids`' breakpoints. If you would like more control over visualization gets built, you can pass in your own grid, gutter, or color (in that order) into the `background-grid` mixin. The default color for the grid is `Chocolate`. You can change this color by either passing a color, or changing the `'background grid color'` setting.
+Once you've created your grids, it's nice to be able to visualize them. Singularity comes with the `background-grid` mixin to allow you to do just that. It is a simple mixin you can apply to any element to have a visualization of your grid built out using SVGs. If you do not pass anything into it, it will build a visualization based off of your set `grids` and `gutters`. If you are utilizing Responsive Grids, it will create visualizations of your grid at your `grids`' breakpoints. If you would like more control over visualization gets built, you can pass in your own grid, gutter, or color (in that order) into the `background-grid` mixin. The default color for the grid is `Chocolate`. You can change this color by either passing a color, or changing the `'background grid color'` setting.
 
 ```scss
 // Be sure to enable debug mode for your grid visualization so show up:
@@ -192,4 +192,4 @@ Once you've created your grids, it's nice to be able to visualize them. Singular
 
 ### Grid backgrounds may be inaccurate
 
-**IT IS IMPORTANT TO NOTE** that CSS Gradients are not 100% reliable visualizations of your grid, so do not be concerned if your items do not line up to the visualization. If they are off by a little bit, assume that they are aligned correctly and your visualization is off. Webkit browsers, and especially Google Chrome, seem to be the worst with the gradients, whereas Firefox seems to be the best.
+**IT IS IMPORTANT TO NOTE** that if you are using Singularity < 1.6.0, CSS Gradients are used instead of SVG. CSS Gradients are not 100% reliable visualizations of your grid, so do not be concerned if your items do not line up to the visualization. If they are off by a little bit, assume that they are aligned correctly and your visualization is off. Webkit browsers, and especially Google Chrome, seem to be the worst with the gradients, whereas Firefox seems to be the best.
