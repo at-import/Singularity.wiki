@@ -16,4 +16,4 @@ The Isolation method is based on the method proposed by John Albin Wilkins in [R
 
 ### Float
 
-The Float method is based on a version of basic [CSS Layouts](http://alistapart.com/article/practicalcss), extended to make it work nicely as a semantic grid. When using Float, it's easiest to think about applying applying grid items by walking across a row, with traditional pull and push functions available to move items around the grid when they don't naturally line up.
+The Float method is based on a version of basic [CSS Layouts](http://alistapart.com/article/practicalcss), extended to make it work nicely as a semantic grid. When using Float, it's easiest to think about applying grid items by walking across a row, with traditional pull and push functions available to move items around the grid when they don't naturally line up.
