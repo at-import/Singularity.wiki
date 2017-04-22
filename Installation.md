@@ -2,7 +2,11 @@ Singularity is a next generation grid framework built from the ground up to be r
 
 ## Installation
 
-The preferred way to install and use Singularity is through Bower. You can install [Breakpoint](https://github.com/at-import/breakpoint/) if you're using responsive grids by adding `breakpoint-sass` after `singularity` in the following command:
+The preferred way to install and use Singularity is through NPM as an [Eyeglass](https://github.com/sass-eyeglass/eyeglass) module or through Bower. You can install [Breakpoint](https://github.com/at-import/breakpoint/) if you're using responsive grids by adding `breakpoint-sass` after `singularity` in the following command:
+
+```bash
+$ npm install singularitygs --save-dev
+```
 
 ```bash
 $ bower install singularity --save
